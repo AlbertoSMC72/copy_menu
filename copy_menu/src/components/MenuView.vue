@@ -18,6 +18,25 @@
       <!-- Empty state -->
       <div v-if="dishes.length === 0" class="mv-empty">
         <p>Aún no has agregado platillos.<br />Usa el panel izquierdo para comenzar.</p>
+        <button 
+          class="mv-empty-add-btn"
+          @click="
+            $emit('edit', {
+              id: null,
+              name: '',
+              category: 'Desayuno',
+              description: '',
+              price: 0,
+              variants: [],
+              active: true,
+            })
+          "
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 0C4.48 0 0 4.48 0 10C0 15.52 4.48 20 10 20C15.52 20 20 15.52 20 10C20 4.48 15.52 0 10 0ZM15 11H11V15H9V11H5V9H9V5H11V9H15V11Z" fill="#FFF0E7"/>
+          </svg>
+          Agregar Receta
+        </button>
       </div>
 
       <!-- Category groups -->
@@ -212,6 +231,33 @@ function catIconComponent(cat) {
   font-family: 'Be Vietnam Pro', sans-serif;
   padding: 60px 20px;
   line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.mv-empty-add-btn {
+  padding: 14px 32px;
+  background: linear-gradient(169deg, #8c4a00 0%, #fca151 100%);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff0e7;
+  font-size: 16px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 700;
+  line-height: 24px;
+  box-shadow: 0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.15s;
+}
+
+.mv-empty-add-btn:hover {
+  opacity: 0.92;
 }
 
 /* Category */
